@@ -1,0 +1,17 @@
+{
+  "source_commit": "42cdefa6acc55e5ca8f47cc46be8ebc30c64f3f6",
+  "licence": "CC BY-SA 4.0; preserve BodyParts3D CC BY-SA 2.1 Japan credit",
+  "changes": "Heart-only extraction, evaluated source modifiers/curves, diagnostic colours, centred, .65 decimation on >2000 polygon objects. Cutaway removes anterior half, without caps or new anatomy.",
+  "assets": [
+    {
+      "view": "exterior",
+      "bytes": 2189940,
+      "sha256": "14c99af9a3b70b0f018477823aacb816aa472fdd8bf28af1a3d273f9a741ec63"
+    },
+    {
+      "view": "cutaway",
+      "bytes": 1267400,
+      "sha256": "ea9bf0c820e9c2621c7c7de8757d35a9f501e814f67ac21e0164e772fa01b713"
+    }
+  ]
+}

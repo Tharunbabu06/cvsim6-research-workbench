@@ -1,0 +1,3 @@
+# Preserve audited source and licensed-vendor hashes on every platform.
+# In particular, do not convert downloaded renderer files to Windows CRLF.
+* -text

@@ -1,0 +1,227 @@
+{
+  "snapshot_date": "2026-12-02",
+  "upstream_reference_commit": "92260f8b5037ecdc5818d6c8725e5d01fddfbe05",
+  "scope": "Application-only public snapshot; scientific engine and study evidence external",
+  "files": {
+    ".gitattributes": {
+      "bytes": 155,
+      "sha256": "cb7c95d41810af23e78803a8739a8dee02ce46a23043bef5a3ea1b34390ecb76"
+    },
+    ".gitignore": {
+      "bytes": 354,
+      "sha256": "4e55a4e072d5b0fc4051614eb4791761b8951077a6872b34e302a39520fd0eee"
+    },
+    "README.md": {
+      "bytes": 8998,
+      "sha256": "e13973b0ead012c35d835e66c7ca323f21c15fdb41d9eeb55f07fa738ee20d44"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "bytes": 3796,
+      "sha256": "f32b61dc7b20de061c152a0623819a22d9e10523d04d57944df6495e586bfdc1"
+    },
+    ".github/workflows/static-checks.yml": {
+      "bytes": 504,
+      "sha256": "77a45b810716181beab1ac878079ef0185d4f1bc3f0c37aec9a33e10420118f7"
+    },
+    "dashboard/app.py": {
+      "bytes": 5249,
+      "sha256": "143b4f4a7a73900f5527cfe3768d3a59325305cd108a01b5dc1962a62548dbd0"
+    },
+    "dashboard/browser_check.py": {
+      "bytes": 5375,
+      "sha256": "bd84f6ce44be3c0189de3aaa7ae0f72734b5b840bcdcd56e5ab9e6b32d99de5f"
+    },
+    "dashboard/domain.py": {
+      "bytes": 3714,
+      "sha256": "660b91a488491d9b0d17c605b3f4ca4429c81216cf0fa33d2ca30fbac5192298"
+    },
+    "dashboard/evidence.py": {
+      "bytes": 8190,
+      "sha256": "c2dfe3daab67965c67cc3e607b55b1d7a043ff6a70e13b44f8d1568d2510be1c"
+    },
+    "dashboard/installed-dashboard-versions.txt": {
+      "bytes": 353,
+      "sha256": "5d75b3fc50db5c9a7df651cee0f46aca9b58986b6cf5602acc2f55ebc54aefdc"
+    },
+    "dashboard/layout_check.py": {
+      "bytes": 2533,
+      "sha256": "9b07077e3b09152bff3ccd4d7cd0a50bf3ce0f9be9c452e6524b7a1d348ecff8"
+    },
+    "dashboard/noise_check.py": {
+      "bytes": 4391,
+      "sha256": "1d15ce47df0f3ccc2fbab6c24be2948f6e3f5a5a575bafc69f8e631f3153d2af"
+    },
+    "dashboard/README.md": {
+      "bytes": 260,
+      "sha256": "c5ad6a98dc939bb2787ee5ac5111dd2c5735d0469c7072637dfd8d30f1cf9222"
+    },
+    "dashboard/report_values.json": {
+      "bytes": 1008,
+      "sha256": "9486f55006439f312438c4c29be492c3b556a3ac70d6645ed708aeaa4972d9f6"
+    },
+    "dashboard/requirements-test.txt": {
+      "bytes": 33,
+      "sha256": "33efe3795aa69d51ff5d4a3afbedbaa23a3db700f0de509bb6901d05414ee751"
+    },
+    "dashboard/requirements.txt": {
+      "bytes": 33,
+      "sha256": "8287f8c9bb9b42c5572cfc7fd1aec8f2240b3f4616bb9c9c5076c4522602318b"
+    },
+    "dashboard/robustness_check.py": {
+      "bytes": 2916,
+      "sha256": "438ffd3395baf1d3770a9ce10b7f1be22fa35b4741748eb41e03b08a3acddb9a"
+    },
+    "dashboard/start.cmd": {
+      "bytes": 77,
+      "sha256": "d77f8a09469d645a9d3791eb7319a17e04115dcc9b03d372f07ea80c9f3fb8cb"
+    },
+    "dashboard/test_anatomy_assets.py": {
+      "bytes": 2070,
+      "sha256": "075997a65be30fbbbb7dc6e6eb4d91736840dadf3a149fc54ab683094ee1ecf3"
+    },
+    "dashboard/test_app.py": {
+      "bytes": 6906,
+      "sha256": "654199eef35d8890436031ab7eee01f9c497bd73d89d17034319ca809d6e19bf"
+    },
+    "dashboard/test_trajectories.py": {
+      "bytes": 1104,
+      "sha256": "1d9d5a31df9759b37c951be188dfc79469d13f0612e5bde82e0379dd628d4b91"
+    },
+    "dashboard/trajectories.py": {
+      "bytes": 1747,
+      "sha256": "2ea7d77910a59efe02b302e6ef26d156aad2b8d1ff0cdc2faec87b7ecc652cb7"
+    },
+    "dashboard/worker.py": {
+      "bytes": 5070,
+      "sha256": "b5764099d73c8d8a43c45fa67f81c60e4eb0a8e6b93629236399590026d62ea7"
+    },
+    "dashboard/__init__.py": {
+      "bytes": 66,
+      "sha256": "ec8dce91101de288fba1c8bdfd0999974c9989c10c5fccbc31c6f2d85e0b495d"
+    },
+    "dashboard/static/anatomy-panel.js": {
+      "bytes": 4620,
+      "sha256": "b2aa41d4c2afb3e9ef80aa6ec7fa63de0ab1894f87efee9287e0e493e5b224d6"
+    },
+    "dashboard/static/anatomy-preview.html": {
+      "bytes": 1656,
+      "sha256": "4810a587e6e6416effdf588a876d78ffe3cb849f40ad090584cf01ab519a6cea"
+    },
+    "dashboard/static/anatomy-viewer.js": {
+      "bytes": 6522,
+      "sha256": "c93e378f0ee92587d50b2dd8b8b7c7108ce8762b8296b2f534ecb965e6bbaa31"
+    },
+    "dashboard/static/app.js": {
+      "bytes": 14804,
+      "sha256": "c32253f7b2da9874b88a7d97f7deee815c6fcf17105bf9846c9192d3f4e1cd67"
+    },
+    "dashboard/static/circulation-schematic.svg": {
+      "bytes": 6417,
+      "sha256": "1b26c6b9d2709bc0efc0b2895116e5a545367429e1cf23f1696da7d2aea236ed"
+    },
+    "dashboard/static/heart.js": {
+      "bytes": 17330,
+      "sha256": "c6f47ab75547cf20fba73ae8581e35b86f7fa6d1c98172e7b51d8a1ea2aede7f"
+    },
+    "dashboard/static/index.html": {
+      "bytes": 7761,
+      "sha256": "1f908ce0af8094a282ade88b6020e46e3a16fab89ab1787520330dcae2c8596f"
+    },
+    "dashboard/static/noise.js": {
+      "bytes": 6618,
+      "sha256": "4111f42f80a28f2dea2569e7dc9aba8b303a56b5459c5ec131ed3fa14d9d9951"
+    },
+    "dashboard/static/robustness.js": {
+      "bytes": 5946,
+      "sha256": "4477b2a5ce353d843b045add94acfc108df1fbb09928b87854e6ed70fef17b75"
+    },
+    "dashboard/static/style.css": {
+      "bytes": 6734,
+      "sha256": "e368c08908e1046915a88cafc5a7baa4c5aab8ca13f976cc151bf3b03ba1985f"
+    },
+    "dashboard/static/anatomy/ATTRIBUTION.md": {
+      "bytes": 2138,
+      "sha256": "98eb8289bd4cf2bed1299ac15550da0a678008a8eb499d2b9d010f26b89d2d00"
+    },
+    "dashboard/static/anatomy/cutaway.glb": {
+      "bytes": 1267400,
+      "sha256": "ea9bf0c820e9c2621c7c7de8757d35a9f501e814f67ac21e0164e772fa01b713"
+    },
+    "dashboard/static/anatomy/exterior.glb": {
+      "bytes": 2189940,
+      "sha256": "14c99af9a3b70b0f018477823aacb816aa472fdd8bf28af1a3d273f9a741ec63"
+    },
+    "dashboard/static/anatomy/exterior.png": {
+      "bytes": 951250,
+      "sha256": "c71fc8f00c9dd209561b3abab77a58577130306dbfc27a29f26f10960a95e7a5"
+    },
+    "dashboard/static/anatomy/License.txt": {
+      "bytes": 2754,
+      "sha256": "196b66b56551a862e59872f7cdb70e6d9a6ad84e9105962fca8ec28c14e97520"
+    },
+    "dashboard/static/anatomy/manifest.json": {
+      "bytes": 671,
+      "sha256": "c9e7cc121000c2bd506ea47642d0ec5cbafa06e666bead0a34460febacd3d959"
+    },
+    "dashboard/static/vendor/three/LICENSE": {
+      "bytes": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    },
+    "dashboard/static/vendor/three/manifest.json": {
+      "bytes": 1247,
+      "sha256": "b974d8f2febec27d942abfde42cd502f233ed084515e0d4c161108e2fbc35bee"
+    },
+    "dashboard/static/vendor/three/build/three.module.js": {
+      "bytes": 1314681,
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    },
+    "dashboard/static/vendor/three/examples/jsm/controls/OrbitControls.js": {
+      "bytes": 32134,
+      "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e"
+    },
+    "dashboard/static/vendor/three/examples/jsm/loaders/GLTFLoader.js": {
+      "bytes": 110273,
+      "sha256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44"
+    },
+    "dashboard/static/vendor/three/examples/jsm/utils/BufferGeometryUtils.js": {
+      "bytes": 31768,
+      "sha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+    },
+    "docs/EXTERNAL_WORKSPACE.md": {
+      "bytes": 3171,
+      "sha256": "836dcdb530ada4246dc98e0e97dfeae06562df155978db9b06951fd04b598837"
+    },
+    "docs/PUBLICATION_SCOPE.md": {
+      "bytes": 2060,
+      "sha256": "e375505be1b9e481935d0c324ad61b57c94b96307d38c2f5d617d758bba423c8"
+    },
+    "docs/RESEARCH_SCOPE.md": {
+      "bytes": 4393,
+      "sha256": "223c70217f175e4426505a48cec4381d627ebcedd46523d46ecfffcb3fc4338d"
+    },
+    "docs/VERIFICATION.md": {
+      "bytes": 1656,
+      "sha256": "07a274fe57a0ed459a34ca598083a395f58fcb7d4a37fd0ac3f64c3357cd8e5b"
+    },
+    "docs/images/anatomical-cutaway.png": {
+      "bytes": 104026,
+      "sha256": "9608c27bfad54c888ed36997ca0636286d274835e994ee5447daaff0f07d8fdc"
+    },
+    "docs/images/anatomical-heart.png": {
+      "bytes": 82561,
+      "sha256": "ba6326d6995cd40c28545f7fe651c08f08d953a767e7b76398a71dfb91007cde"
+    },
+    "docs/images/whole-circulation.png": {
+      "bytes": 118020,
+      "sha256": "b558d9d882a38ee8c74c700bb940e3c61d6ebb939f1900bc9c0d4d2de5ef5689"
+    },
+    "scripts/check_external_workspace.py": {
+      "bytes": 927,
+      "sha256": "f5e74271ecb3e093c2e7af29904339a1af0d73d3120dae80c23d7fc2917a6549"
+    },
+    "scripts/start_dashboard.cmd": {
+      "bytes": 606,
+      "sha256": "3e8c7646cf7bf905113c7f2de1c4b08a68d9f74b3c85564d5b1932fb02e8f6c1"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "label": "Saved report-derived facts; not demonstration results",
+  "records": [
+    {"id":"baseline_solver_calls","value":4120,"source":"docs/ORIGINAL_STRUCTURAL_VALIDATION_RUN.md","location":"Monitoring and scope / Completed original execution","scope":"4000 inverse + 100 fixed-observation + 20 missing-data solves"},
+    {"id":"baseline_figures","value":31,"source":"docs/ORIGINAL_STRUCTURAL_VALIDATION_RUN.md","location":"Generated figure inventory and purpose","scope":"Generated or rewritten files, not 31 independent experiments"},
+    {"id":"baseline_peak_commit_GiB","value":22.97,"source":"docs/ORIGINAL_STRUCTURAL_VALIDATION_RUN.md","location":"Resource measurements","scope":"Native validation-worker peak commit; not resident memory"},
+    {"id":"adaptive_wins_ties_losses","value":[5,8,7],"source":"docs/MEASUREMENT_SELECTION_DIAGNOSIS_AND_NEXT_PLAN.md","location":"Comparison verified / count 4","scope":"20 paired cases; strict wins, exact cached ties, losses versus fixed order"}
+  ]
+}

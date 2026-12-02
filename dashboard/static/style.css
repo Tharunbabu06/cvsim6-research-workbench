@@ -1,0 +1,35 @@
+:root{--navy:#142e43;--teal:#087d7b;--line:#dbe5e9;--muted:#526a79}*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:var(--navy);font:15px/1.65 'Segoe UI',Arial,sans-serif}header{height:86px;background:white;border-bottom:1px solid var(--line);padding:20px 4%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;font-size:23px;font-weight:650;line-height:1.2}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:5px}.mark{background:var(--teal);color:white;border-radius:12px;padding:7px 15px;font-size:27px}.badge,.tag{font-size:10px;letter-spacing:1.4px;font-weight:700;color:var(--teal);background:#e6f4f1;border-radius:5px;padding:5px 9px}.shell{display:grid;grid-template-columns:230px 1fr;max-width:1600px;margin:auto}nav{padding:35px 20px;position:sticky;top:0;height:calc(100vh - 86px);display:flex;flex-direction:column}nav button{text-align:left;border:0;background:transparent;margin:3px 0;color:var(--muted)}nav button.active{background:#e0efee;color:#076663;border-left:3px solid var(--teal)}footer{margin-top:auto;color:var(--muted);font-size:12px}main{padding:42px 4%;min-width:0}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--teal);font-weight:750}h1{font-size:clamp(28px,3vw,44px);line-height:1.18;font-weight:650;letter-spacing:-1.3px;margin:12px 0 20px}h2{font-size:20px;font-weight:650;line-height:1.35;margin:14px 0}h3{font-size:17px}.lead{max-width:780px;color:var(--muted);font-size:17px;margin-bottom:30px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cards strong{color:var(--teal);font-size:17px}.cards p{font-size:13px;color:var(--muted)}article,.panel,details{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px}.diagram{margin-top:20px}.diagram svg{width:100%;max-height:250px}.muted{color:var(--muted);font-size:13px}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}button{cursor:pointer;border:1px solid #b7cdd1;border-radius:7px;padding:10px 16px;background:white;color:var(--navy);font:inherit;font-size:13px;font-weight:600}button:hover{background:#e6f2f0}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{cursor:wait;opacity:.5}input,select{font:inherit;border:1px solid #b7cbd2;border-radius:6px;padding:9px;background:white;color:var(--navy);max-width:100%}label{display:block;font-size:13px;font-weight:600;margin-bottom:15px}label input,label select{display:block;width:100%;margin-top:6px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:10px;vertical-align:top}th{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.8px}.panel{overflow:auto;padding:8px}.panel input{width:110px}summary{cursor:pointer;font-weight:600}details{padding:16px}details p{font-size:13px}.toolbar{display:flex;align-items:center;gap:18px}.toolbar label{flex:1}.figure img{display:block;width:100%;max-height:460px;object-fit:contain;background:white}.figure p{font-size:14px}.download{display:inline-block;margin:5px 12px 5px 0;color:var(--teal)}#jobPanel{position:sticky;bottom:12px;background:#163c4b;color:white;padding:20px;border-radius:12px;box-shadow:0 8px 40px #163c4b30}#notice:empty{display:none}#notice{background:#fff2d7;padding:15px;border-radius:8px;margin-bottom:20px}svg.plot{width:100%;height:290px}svg text{font-family:'Segoe UI',sans-serif}.known-row{display:grid;grid-template-columns:1fr 110px;align-items:center;gap:10px;font-size:12px}.known-row input{width:110px}.result-label{border-left:4px solid var(--teal);padding-left:12px}pre{white-space:pre-wrap;word-break:break-word;font-size:12px}a{color:var(--teal)}:focus-visible{outline:3px solid #e6b34d;outline-offset:3px}[hidden]{display:none!important}@media(max-width:850px){.shell{grid-template-columns:1fr}nav{height:auto;position:static;padding:15px;display:flex;flex-direction:row;overflow:auto;border-bottom:1px solid var(--line);gap:6px}nav .eyebrow,nav footer{display:none}nav button{white-space:nowrap;padding:8px}main{padding:25px 18px}.cards,.split{grid-template-columns:1fr}.cards{gap:0}header{height:76px;padding:16px}.badge{font-size:9px}.brand{font-size:20px}.toolbar{align-items:flex-start;flex-direction:column}.toolbar label{width:100%}.figure img{max-height:300px}article{padding:19px}}
+
+#robustnessStudy{overflow-wrap:anywhere}#robustnessStudy .panel{max-width:100%}
+
+#noiseStudy{overflow-wrap:anywhere}#noiseStudy .panel{max-width:100%}
+
+#heartScene,#heartGraph{width:100%;display:block}#heartScene{max-height:680px}.heart-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#heartValues{padding:16px;background:#edf5f5;border-radius:8px}#heartError{color:#a12038}#heartTimeline{width:100%}[data-heart]:focus ellipse{stroke:#ffd465;stroke-width:6}#heartApp{overflow-wrap:anywhere}
+
+.heart-stage{overflow:auto;max-width:100%}.heart-stage #heartScene{min-width:900px}.heart-stage #heartGraph{min-width:800px}
+
+/* Source-derived anatomy is the main visual; the SVG remains the linked circuit. */
+#heartApp{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}
+#heartApp>article{min-width:0;padding:20px}
+.anatomy-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.anatomy-toolbar label{flex:1;min-width:150px;margin-bottom:0}
+.anatomy-toolbar button{align-self:end}
+#anatomyHost{height:620px;width:100%;position:relative;border-radius:12px;overflow:hidden;background:#edf1f2}
+#anatomyHost canvas{display:block;max-width:100%;touch-action:none}
+#anatomyFallback{width:100%;height:100%;object-fit:contain}
+#anatomyStatus{font-size:14px;min-height:24px;color:#405e68}
+.anatomy-credit{font-size:13px;line-height:1.5}
+#heartApp .heart-stage #heartScene{min-width:0}
+#heartApp .heart-stage #heartGraph{min-width:800px}
+#heartApp #heartGraph{height:auto;min-height:175px}
+#heartApp #heartValues{font-size:15px;line-height:2}
+#heartApp label,#heartApp button{font-size:14px}
+.heart-linked-graph{grid-column:1/-1}
+#heartApp>article:first-child>p{margin:10px 0;line-height:1.5}
+#heartApp>article:first-child>label{margin-bottom:10px}
+#heartApp .heart-controls{gap:7px;margin-bottom:16px}
+#heartApp .heart-controls label{margin:0;min-width:90px}
+#heartApp .heart-controls button{padding:8px 12px}
+#heartRun{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:1150px){#heartApp{grid-template-columns:1fr}#anatomyHost{height:600px}}
+@media(max-width:600px){#anatomyHost{height:470px}#heartApp>article{padding:14px}.anatomy-toolbar{gap:8px}.anatomy-toolbar label{min-width:120px}#heartApp .heart-stage #heartScene{min-width:900px}}
