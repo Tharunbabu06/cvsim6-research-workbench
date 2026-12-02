@@ -11,6 +11,8 @@ Set `INVAERT_CLONE` to that workspace before starting. It must contain:
 InVAErt4Cardio/
   Solver/, Tools/, Model/          Original source and supplied trusted assets
   baseline/                       Reviewed local adapters and frozen estimator
+  dashboard/exploration.py         Reviewed Random Parameter Exploration engine
+  dashboard/exploration_*.json      Its settings and integrity records
   .venv-baseline/                  Compatible isolated Python 3.10 environment
   baseline_outputs/               Existing evidence store or valid junction
   config/project_paths.json       Configured evidence-store resolver
@@ -24,6 +26,13 @@ their upstream scientific dependencies are excluded from this public package.
 **A fresh clone of the authors' repository alone does not provide these helpers.**
 The original reviewed workspace must be supplied separately under appropriate
 terms. There is no automatic download, regeneration or fallback scientific model.
+
+The application also bridges to that workspace's reviewed
+`dashboard/exploration.py` and its three specification/integrity JSON files.
+This engine stays external. The bridge preserves its original file location,
+checkpoint-specific checks and numerical implementation; it does not copy,
+retrain or replace the estimator. A workspace from before the Random Parameter
+Exploration update must be prepared before that workflow can run.
 
 Source adapter paths include Windows Python 3.10's `.venv-baseline/Lib/site-packages`.
 This application does not install into or change that environment. The separate

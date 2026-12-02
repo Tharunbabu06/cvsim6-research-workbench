@@ -10,6 +10,8 @@ or Git history. That checkout and all scientific evidence remain unchanged local
 | Standalone circulation SVG and matching embedded markup | Original schematic; no reference bitmap bundled |
 | Selected Z-Anatomy GLBs/preview images | Explicit CC BY-SA attribution, source/change record and original notices retained |
 | Pinned Three.js files | MIT copyright/licence and source/hash manifest retained |
+| Pinned KaTeX report renderer | MIT copyright/licence and source/hash manifest retained |
+| Supervisor-review layouts, report reader and saved-result reader | Application code only; source reports, scientific engine and saved job records remain external |
 | Setup scripts, README and scope summaries | Explicit external requirements, limitations and attribution |
 
 Excluded: upstream `Solver/`, `Tools/`, `Model/`, training/validation scripts,

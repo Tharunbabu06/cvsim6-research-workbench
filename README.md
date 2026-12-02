@@ -9,7 +9,7 @@ Built with **Python 3.10 · FastAPI · Three.js · SVG · Windows CMD**.
 > parameter-estimation experiments, measurement comparisons, robustness analysis
 > and a local research dashboard.
 
-![Whole-circulation anatomical schematic](docs/images/whole-circulation.png)
+![Research Overview with qualified saved findings](docs/images/research-overview.png)
 
 ## What this repository provides
 
@@ -24,6 +24,11 @@ Built with **Python 3.10 · FastAPI · Three.js · SVG · Windows CMD**.
   the separately prepared evidence workspace.
 - **Conditional estimation interface** — bounded multi-start optimisation using
   the authors' pretrained forward emulator, followed by original-ODE verification.
+- **Supervisor-review layouts** — grouped simulation inputs, one Parameter
+  Exploration workflow, separate recovery and observation-fit summaries, all
+  16 outputs, saved-result inspection and desktop/mobile presentation.
+- **Formatted local reports** — grouped study reports, sanitized Markdown with
+  tables, approved local figures and equations, plus original-file downloads.
 
 This is a **source-only application snapshot**, not a self-contained distribution
 of the original scientific project or all study evidence. The scientific engine,
@@ -70,10 +75,36 @@ set "INVAERT_CLONE=C:\path\to\prepared\InVAErt4Cardio"
 scripts\start_dashboard.cmd
 ```
 
-Open **http://127.0.0.1:8765** and select **Heart & Circulation** or **Research
-results**. Saved pages load existing evidence; simulation/estimation require
+Open **http://127.0.0.1:8765** and select **Heart & Circulation** or **Study
+Results**. Saved pages load existing evidence; simulation/estimation require
 explicit button actions. Keep the service bound to loopback. It is not a hosted
 clinical application or a multi-user deployment.
+
+If startup reports Windows error 10048, a server already occupies port 8765.
+Open the address first; do not launch a second dashboard on the same port.
+
+## Review workflow
+
+The navigation is **Research Overview → Simulation Setup → Parameter
+Exploration → Heart & Circulation → Study Results → Figures & Reports**.
+Existing page bookmarks remain valid. **References & credits** retains the
+paper citation, source provenance and anatomy attribution.
+
+Parameter Exploration configures a run, selects three unknowns for review,
+then explicitly starts estimation. Selection completion is distinct from
+estimation completion. The remaining 20 parameters are known assumptions.
+The estimator is pretrained forward emulation plus bounded optimisation,
+not a newly trained inverse network. Completed saved jobs can be inspected
+without new calculations. All 16 outputs remain available and fitting
+measurements are identified; recovery is separate from observation fit.
+
+![Grouped native-unit simulation inputs](docs/images/simulation-setup.png)
+
+Figures & Reports opens registered Markdown in a formatted reader inside the
+dashboard. **Download original** preserves source bytes. CSV and JSON download
+with their original filenames and types. Report text, local figures and saved
+jobs come from the prepared external workspace; they are not bundled here.
+See the [update and verification notes](docs/SUPERVISOR_REVIEW_UPDATE.md).
 
 Use a separate Python 3.10 environment. Do not modify another project's Python
 environment. No CUDA or MPI installation is required by this dashboard.
@@ -124,9 +155,12 @@ and identifiability analysis of lumped parameter hemodynamic models*.
 dashboard/
   app.py, domain.py, worker.py     Local service and external-engine bridge
   evidence.py, trajectories.py    Read-only saved evidence/ODE adapters
+  reports.py, report_registry.py  Safe local report reader and catalogue
+  exploration.py                 Bridge to the external reviewed estimator
   static/                        Dashboard UI, schematic and 3D viewer
     anatomy/                     Licensed optimized heart assets + notices
     vendor/three/                Pinned local renderer + MIT notice
+    vendor/katex/                Pinned local equation renderer + MIT notice
 docs/                            Scope, external setup, provenance and images
 scripts/                         Windows startup and setup preflight
 THIRD_PARTY_NOTICES.md            Attribution and unresolved reuse terms
@@ -134,7 +168,8 @@ THIRD_PARTY_NOTICES.md            Attribution and unresolved reuse terms
 
 ## Verification
 
-The prepared local workspace passed 14 unit/API/static-asset checks. Desktop
+The updated public application passed 24 unit/API/static-asset checks with the
+prepared external workspace. The original local workspace passed 34 tests. Desktop
 1440 px and mobile 390 px browser checks verified selection, recorded values,
 playback, route endpoints and error handling, with no calculation requests.
 The viewer was tested on Intel integrated graphics; NVIDIA performance and
@@ -145,7 +180,7 @@ With the external workspace configured, run:
 
 ```cmd
 .venv-dashboard\Scripts\python.exe -m pip install -r dashboard\requirements-test.txt
-.venv-dashboard\Scripts\python.exe -B -m unittest dashboard.test_app dashboard.test_trajectories dashboard.test_anatomy_assets -v
+.venv-dashboard\Scripts\python.exe -B -m unittest discover -s dashboard -t . -p "test_*.py"
 ```
 
 Tests of scientific routes require the external workspace. The anatomy asset

@@ -13,6 +13,6 @@ jobs:
         with:
           python-version: '3.10'
       - name: Check licensed local asset integrity
-        run: python -B -m unittest dashboard.test_anatomy_assets -v
+        run: python -B -m unittest dashboard.test_anatomy_assets dashboard.test_report_assets -v
       - name: Check Python syntax without executing scientific code
         run: python -m compileall -q dashboard scripts

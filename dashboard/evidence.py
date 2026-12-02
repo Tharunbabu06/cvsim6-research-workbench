@@ -33,6 +33,8 @@ for key,name,axes,explanation in [
  ('noise_common','common_output_fit','Noise scenario / common-eight clean ODE RMSE on baseline SDs','Same baseline evaluation scales in every scenario. More precise CO approaches LVEF on this observation score, but observation fit is separate from target recovery and cannot override the primary paired conclusion.')]:
  FIGURES.append((key,NOISE+'/'+name+'.png','Saved synthetic noise study: 30 case clusters',axes,explanation,'Local synthetic evaluation using Tong, Sing Long and Schiavazzi model, solver and pretrained assets; no clinical or novelty claim'))
 for key,path,*_ in FIGURES:FILES[key]=path
+from .report_registry import EXTRA_FILES
+FILES.update(EXTRA_FILES)
 def resolve(key):
     if key not in FILES:raise KeyError('Unknown evidence ID')
     path=(ROOT/FILES[key]).resolve()

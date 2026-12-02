@@ -60,6 +60,13 @@ source/hash manifest are retained. Source: https://github.com/mrdoob/three.js/tr
 
 ## Other runtime dependencies and our application
 
+The formatted report reader uses Python-Markdown 3.7 (BSD-3-Clause), Bleach
+6.2.0 (Apache-2.0) and webencodings 0.6.1; installed distributions retain their
+notices. Local equation display uses KaTeX 0.16.11, copyright Khan Academy and
+other contributors, under the MIT licence. Its original notice and official
+source/file-hash manifest are retained in `dashboard/static/vendor/katex/`.
+These presentation dependencies do not grant rights to excluded study assets.
+
 Python, FastAPI, Uvicorn, HTTPX, Playwright and externally provided scientific
 dependencies retain their own terms. Their installed environments are excluded.
 No project-wide licence or invented author/affiliation is added for application

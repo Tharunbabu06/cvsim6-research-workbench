@@ -2,6 +2,9 @@ import json,time,traceback,hashlib
 from datetime import datetime,timezone
 from .domain import ROOT,P,REF,UNKNOWN,LOW,HIGH,context,validate_parameters,validate_observations
 def execute(directory,kind,payload):
+    if kind in ['explore_select','explore_fit']:
+        from .exploration import execute_exploration
+        return execute_exploration(directory,kind,payload)
     from pathlib import Path
     from checkpoint_windows import write_json
     from pretrained_adapter import np,torch,checked_solve,observe_solver,ode,sha256
