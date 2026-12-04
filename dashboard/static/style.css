@@ -33,3 +33,8 @@
 #heartRun{font-size:13px;overflow-wrap:anywhere}
 @media(max-width:1150px){#heartApp{grid-template-columns:1fr}#anatomyHost{height:600px}}
 @media(max-width:600px){#anatomyHost{height:470px}#heartApp>article{padding:14px}.anatomy-toolbar{gap:8px}.anatomy-toolbar label{min-width:120px}#heartApp .heart-stage #heartScene{min-width:900px}}
+
+/* Random exploration stays separate from saved-study presentation. */
+.exploration-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.exploration-actions label{margin:0;min-width:200px}.rx-measurements{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}.rx-measurements label{display:flex;gap:8px;align-items:start;font-size:14px}.rx-measurements input{width:auto}#rxError{color:#a12038;white-space:pre-wrap;overflow-wrap:anywhere}#rxResults{overflow-wrap:anywhere}#rxResults .panel{overflow:auto}#rxResults th{min-width:110px}#rxSelection table{font-size:14px}#randomExploration{min-width:0}
+
+@media(max-width:600px){#rxSelection table thead{display:none}#rxSelection table,#rxSelection tbody,#rxSelection tr,#rxSelection td{display:block;width:100%}#rxSelection tr{border-bottom:2px solid var(--line);margin-bottom:12px}#rxSelection td{display:grid;grid-template-columns:105px minmax(0,1fr);gap:8px;overflow-wrap:anywhere}#rxSelection td:before{content:attr(data-label);font-weight:600;color:var(--muted);font-size:12px}}

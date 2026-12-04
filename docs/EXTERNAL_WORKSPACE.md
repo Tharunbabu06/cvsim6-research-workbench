@@ -67,3 +67,10 @@ protocols, detailed numerical results, paper drafts and authors' plots remain
 local. Their omission is explicit: this repository alone is not a full paper
 reproduction package. Further release requires a separately reviewed file list
 and reuse permissions; public visibility is not evidence of legal clearance.
+
+## Current presentation integration
+
+The prepared workspace must also contain dashboard/planning.py, dashboard/run_trace.py,
+and the specifications those modules read. Public modules bridge to their original
+locations, preserving scientific hashes. Saved geometry-anchor tests require the
+external normalized_mesh.json inspection record; they skip explicitly when absent.

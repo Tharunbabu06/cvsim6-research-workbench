@@ -1,5 +1,5 @@
 {
-  "snapshot_date": "2026-12-02",
+  "snapshot_date": "2026-12-04",
   "upstream_reference_commit": "92260f8b5037ecdc5818d6c8725e5d01fddfbe05",
   "scope": "Application-only public snapshot; scientific engine and study evidence external",
   "files": {
@@ -16,8 +16,8 @@
       "sha256": "4e55a4e072d5b0fc4051614eb4791761b8951077a6872b34e302a39520fd0eee"
     },
     "README.md": {
-      "bytes": 11094,
-      "sha256": "3b8391fe3e2d51f9c1a6ac524cab2a83f4ed0948f0ea82829e8253d34bc66e99"
+      "bytes": 12197,
+      "sha256": "5c375480c0300a89fc3b4018334c261a492e9c490da16fa409d82469b1364140"
     },
     "THIRD_PARTY_NOTICES.md": {
       "bytes": 4262,
@@ -32,8 +32,8 @@
       "sha256": "ec8dce91101de288fba1c8bdfd0999974c9989c10c5fccbc31c6f2d85e0b495d"
     },
     "dashboard/app.py": {
-      "bytes": 9782,
-      "sha256": "c1c186f749474b6db3be9b7ec466cbb6419ce06167849df662935495252d302f"
+      "bytes": 12989,
+      "sha256": "bd04fbf7d58e2ec01c3df11d811b73dab192b8720cf437f575557b037999c7ab"
     },
     "dashboard/browser_check.py": {
       "bytes": 5375,
@@ -48,8 +48,8 @@
       "sha256": "9dfacb302141e39610fe0cf85099fba2d88e0cc6520a77d2fc2faa6b73e52db2"
     },
     "dashboard/exploration.py": {
-      "bytes": 623,
-      "sha256": "1c69996b3d08064f4b59cd47181fa005716d03e66637608ca4b1e56229c66ac5"
+      "bytes": 589,
+      "sha256": "efe9748edf9e925f9906f5cd657ec29b8df9bea1d33f1800475de1cb0881ca29"
     },
     "dashboard/installed-dashboard-versions.txt": {
       "bytes": 353,
@@ -62,6 +62,10 @@
     "dashboard/noise_check.py": {
       "bytes": 4391,
       "sha256": "1d15ce47df0f3ccc2fbab6c24be2948f6e3f5a5a575bafc69f8e631f3153d2af"
+    },
+    "dashboard/planning.py": {
+      "bytes": 583,
+      "sha256": "f9a9c9a1c57704d63fa9dd458aee5c38dd64006230f6132107ab5ef78f3a4f8b"
     },
     "dashboard/report_registry.py": {
       "bytes": 5457,
@@ -87,6 +91,10 @@
       "bytes": 2916,
       "sha256": "438ffd3395baf1d3770a9ce10b7f1be22fa35b4741748eb41e03b08a3acddb9a"
     },
+    "dashboard/run_trace.py": {
+      "bytes": 585,
+      "sha256": "dc3b97f981403a150268019e9ad14f9b68f465b98be64f4e8fc41842a900163e"
+    },
     "dashboard/saved_explorations.py": {
       "bytes": 1328,
       "sha256": "5e774a680f026593115d46f4d3714b811f0eae5731e760f5b90847e9476a4aaf"
@@ -96,8 +104,8 @@
       "sha256": "d77f8a09469d645a9d3791eb7319a17e04115dcc9b03d372f07ea80c9f3fb8cb"
     },
     "dashboard/static/anatomy-panel.js": {
-      "bytes": 5881,
-      "sha256": "f9c3a8e56c315d97258da54733d384516a84c7ccf341e11658ce9c79990b5ca3"
+      "bytes": 10667,
+      "sha256": "51ceba509842dd184f68c9a57e380cef138d1502ccb44f6e0b07c2c8acb35360"
     },
     "dashboard/static/anatomy-preview.html": {
       "bytes": 1656,
@@ -135,29 +143,57 @@
       "bytes": 15732,
       "sha256": "c6107aee5a99c8ae940e70c63225749e37303eabed9fdac9a02cbd5a65fc18fb"
     },
+    "dashboard/static/benchmark.js": {
+      "bytes": 3660,
+      "sha256": "135f842238726bd2e68fbce9a9d012f85c154eeb6b89d3a3f40a342a04f52ed8"
+    },
+    "dashboard/static/circulation-anchors.json": {
+      "bytes": 10003,
+      "sha256": "40acb3a01efa1e35bfb969d3cfa215ecb54a313e2c2ebd2f1e1b6ecedd2d1506"
+    },
+    "dashboard/static/circulation-fallback.svg": {
+      "bytes": 1269477,
+      "sha256": "2a104349f543e11897b8e016620808dd8e97eb4d77f271c4ec607a60524ad777"
+    },
+    "dashboard/static/circulation-geometry.js": {
+      "bytes": 2528,
+      "sha256": "ecced058bb74cbe6cb4a705af085345eb11aef153b1d9caf692c4a827bf563c1"
+    },
+    "dashboard/static/circulation-scene.js": {
+      "bytes": 24719,
+      "sha256": "cb98621c2b32aad39716b7fa271a11d56ef645b0e919996ddb695ad2936b3361"
+    },
     "dashboard/static/circulation-schematic.svg": {
       "bytes": 6417,
       "sha256": "1b26c6b9d2709bc0efc0b2895116e5a545367429e1cf23f1696da7d2aea236ed"
     },
     "dashboard/static/exploration.js": {
-      "bytes": 15864,
-      "sha256": "ef8878fd3af4e417420f34412ce4ec1871bafc50db11a2f36ef06d445d77a62a"
+      "bytes": 16018,
+      "sha256": "9d8beaaf412284d2878cea089d7cd17e2ce9d9741fcad24f1ecd9be282adda85"
+    },
+    "dashboard/static/flow-playback.js": {
+      "bytes": 1349,
+      "sha256": "69f8ea0a7a06add9f07833a2c79f39aeb182de4bac26a512e8cb6cef7e7c8636"
     },
     "dashboard/static/heart.js": {
-      "bytes": 17406,
-      "sha256": "c58be873e5f4a591d28308d6134be18415d0ae9c35ac9319b3a3adc216c478fc"
+      "bytes": 18080,
+      "sha256": "44b53a0897bb5ca90e10b48e5f10b097f8b84dde603856c809db026d65e4a008"
     },
     "dashboard/static/index.html": {
-      "bytes": 8459,
-      "sha256": "2facf7a1f77819a4f415de8b1475cfab2ab2b3def76830f1086376da4fbbedd8"
+      "bytes": 8867,
+      "sha256": "6e140659f0b82ef22d79a1bd40fd4586106bbab5f6669ae82d9fc80d6db0f5a6"
     },
     "dashboard/static/noise.js": {
       "bytes": 6618,
       "sha256": "4111f42f80a28f2dea2569e7dc9aba8b303a56b5459c5ec131ed3fa14d9d9951"
     },
+    "dashboard/static/planning.js": {
+      "bytes": 8311,
+      "sha256": "136ebc649e1c125af27d73cf09f376c78b7ecb1e331a5241d73980299d2fabef"
+    },
     "dashboard/static/review.css": {
-      "bytes": 8486,
-      "sha256": "25a2d5b9f1721870d8046795238050f5355500823ab5b9fe3953e2c5d4cb0a3e"
+      "bytes": 15044,
+      "sha256": "ccb4f94351ec86a24677fb93e61f010096579c3bec8392212f17d2f573724ac1"
     },
     "dashboard/static/review.js": {
       "bytes": 11922,
@@ -167,9 +203,13 @@
       "bytes": 5946,
       "sha256": "4477b2a5ce353d843b045add94acfc108df1fbb09928b87854e6ed70fef17b75"
     },
+    "dashboard/static/run-review.js": {
+      "bytes": 9217,
+      "sha256": "f33d07e59d5e8fd38af3674fb5eff8ec0520e088ed18c58906fccef0b539d206"
+    },
     "dashboard/static/style.css": {
-      "bytes": 6734,
-      "sha256": "e368c08908e1046915a88cafc5a7baa4c5aab8ca13f976cc151bf3b03ba1985f"
+      "bytes": 7803,
+      "sha256": "02536665983b8288a4c755105d0fff5d1fc7b335ec36cdc54fcdf5e833510b41"
     },
     "dashboard/static/vendor/katex/LICENSE": {
       "bytes": 1107,
@@ -303,6 +343,14 @@
       "bytes": 6906,
       "sha256": "654199eef35d8890436031ab7eee01f9c497bd73d89d17034319ca809d6e19bf"
     },
+    "dashboard/test_circulation_connections.py": {
+      "bytes": 5318,
+      "sha256": "af2de9052565b725c87b6a64d9d20d69ea2a2370d8a235c1ba85eac7c0589b4d"
+    },
+    "dashboard/test_circulation_display.py": {
+      "bytes": 2595,
+      "sha256": "b3c56007266248c6ad6e07b02f457045c5d1ab46026f7ad6aa54bf2ef81f663a"
+    },
     "dashboard/test_report_assets.py": {
       "bytes": 1286,
       "sha256": "7ad621804d6eca2db8b366eea40f499f33625b0b0eaa62a70c2017e8baec66c4"
@@ -320,12 +368,12 @@
       "sha256": "2ea7d77910a59efe02b302e6ef26d156aad2b8d1ff0cdc2faec87b7ecc652cb7"
     },
     "dashboard/worker.py": {
-      "bytes": 5234,
-      "sha256": "6ac9b7fa2efea3fdfeeebbbdd002de84389f94151375c6dca6ab36b5d2b94668"
+      "bytes": 5364,
+      "sha256": "f12868ddc86d33f31d03a7b290fe9fea8d5d5738b5a3a438ab0ecb405b3a26ab"
     },
     "docs/EXTERNAL_WORKSPACE.md": {
-      "bytes": 3755,
-      "sha256": "d6768335ea598bb5d05fe4ceb707df4391cebfeb4193e22a7a19adc25744e9e0"
+      "bytes": 4204,
+      "sha256": "aaafd90abe09ae1b3ee677ec81f2e8199acd3b6d6b4145ab16e078b438ad3776"
     },
     "docs/PUBLICATION_SCOPE.md": {
       "bytes": 2317,
@@ -339,6 +387,10 @@
       "bytes": 2822,
       "sha256": "1803edd411c582c93bc92a71172e5092a494792ff0a0849f997815546cb598f2"
     },
+    "docs/UPDATE_20261204.md": {
+      "bytes": 1151,
+      "sha256": "b14d4d961e4b1c98d8237b7fb4163f248f38f33bb57be8b6c1657829b6c64b86"
+    },
     "docs/VERIFICATION.md": {
       "bytes": 1656,
       "sha256": "07a274fe57a0ed459a34ca598083a395f58fcb7d4a37fd0ac3f64c3357cd8e5b"
@@ -350,6 +402,14 @@
     "docs/images/anatomical-heart.png": {
       "bytes": 82561,
       "sha256": "ba6326d6995cd40c28545f7fe651c08f08d953a767e7b76398a71dfb91007cde"
+    },
+    "docs/images/anchored-circulation-desktop.png": {
+      "bytes": 117983,
+      "sha256": "a3165b5b52934804ddcddc39d80cd661db4db10bfa39cd35d7521d897df862cf"
+    },
+    "docs/images/heart-connections-closeup-desktop.png": {
+      "bytes": 170457,
+      "sha256": "5b2d1b978f03a1d45573527f7c60ba2698143db9ca4d8104d01d096cfd874fcb"
     },
     "docs/images/research-overview.png": {
       "bytes": 126980,
@@ -371,6 +431,5 @@
       "bytes": 606,
       "sha256": "3e8c7646cf7bf905113c7f2de1c4b08a68d9f74b3c85564d5b1932fb02e8f6c1"
     }
-  },
-  "update": "Supervisor-review UI, safe report reader, saved-result inspection and external estimator bridge; no scientific assets added"
+  }
 }

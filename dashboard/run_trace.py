@@ -1,0 +1,11 @@
+"""Load reviewed scientific implementation from the separately prepared workspace."""
+import importlib.util
+from pathlib import Path
+from .domain import ROOT
+_path=ROOT/'dashboard/run_trace.py'
+if not _path.is_file() or _path.resolve()==Path(__file__).resolve():
+    raise RuntimeError('Prepared external workspace required; see docs/EXTERNAL_WORKSPACE.md')
+_spec=importlib.util.spec_from_file_location('dashboard._prepared_run_trace',_path)
+_module=importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_module)
+def __getattr__(name):return getattr(_module,name)

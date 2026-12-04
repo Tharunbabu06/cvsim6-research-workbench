@@ -1,13 +1,11 @@
-"""Bridge to the reviewed external estimator; no scientific engine is bundled."""
+"""Load reviewed scientific implementation from the separately prepared workspace."""
 import importlib.util
 from pathlib import Path
 from .domain import ROOT
-
-path = ROOT / 'dashboard/exploration.py'
-if not path.is_file() or path.resolve() == Path(__file__).resolve():
-    raise RuntimeError('The prepared INVAERT_CLONE must provide dashboard/exploration.py; see docs/EXTERNAL_WORKSPACE.md.')
-spec = importlib.util.spec_from_file_location('dashboard._prepared_exploration', path)
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
-SPEC = module.SPEC
-execute_exploration = module.execute_exploration
+_path=ROOT/'dashboard/exploration.py'
+if not _path.is_file() or _path.resolve()==Path(__file__).resolve():
+    raise RuntimeError('Prepared external workspace required; see docs/EXTERNAL_WORKSPACE.md')
+_spec=importlib.util.spec_from_file_location('dashboard._prepared_exploration',_path)
+_module=importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_module)
+def __getattr__(name):return getattr(_module,name)

@@ -15,8 +15,9 @@ Built with **Python 3.10 · FastAPI · Three.js · SVG · Windows CMD**.
 
 - **Anatomical heart viewer** — locally served 3D exterior and source-geometry
   cutaway, rotation, zoom, picking and static fallback.
-- **Whole circulation** — an anatomical schematic linking the six CVSim-6
-  compartments to lungs and body, with keyboard-accessible selection.
+- **Whole circulation** — an interactive 3D scene linking six CVSim-6 compartments
+  to schematic lung/body exchange regions, with measured anatomical anchors,
+  route highlighting, transparent vessel sections and instanced cell glyphs.
 - **Recorded ODE playback** — pressures, volumes, signed flows, synchronized
   timeline and linked graphs from existing completed solver artifacts.
 - **Research evidence pages** — distinct adaptive, ordering-confirmation,
@@ -209,3 +210,18 @@ py -3.10 -B -m unittest dashboard.test_anatomy_assets -v
 
 This public snapshot preserves attribution and application behaviour while
 keeping unresolved third-party scientific material outside the repository.
+
+## December 2026 application update
+
+![Whole circulation with both routes](docs/images/anchored-circulation-desktop.png)
+
+The circulation view uses named source-mesh boundary rings and tapered schematic
+joins. These boundaries are not verified open anatomical ostia. Cell paths and
+branching are illustrative; animated cell speed is not calculated local blood
+velocity. Separate anatomical exterior/cutaway inspection remains available.
+
+Run-event timelines, all-output Fit & Simulator Check, saved-result replay and
+measurement-planning controls connect to the reviewed external workspace.
+The latest single-case review package remains local: it includes generating
+truth and research evidence outside this public application snapshot.
+See [update scope](docs/UPDATE_20261204.md).

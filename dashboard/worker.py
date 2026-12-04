@@ -2,6 +2,9 @@ import json,time,traceback,hashlib
 from datetime import datetime,timezone
 from .domain import ROOT,P,REF,UNKNOWN,LOW,HIGH,context,validate_parameters,validate_observations
 def execute(directory,kind,payload):
+    if kind=='planning_fit':
+        from .planning import execute_planning
+        return execute_planning(directory,payload)
     if kind in ['explore_select','explore_fit']:
         from .exploration import execute_exploration
         return execute_exploration(directory,kind,payload)

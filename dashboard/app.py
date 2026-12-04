@@ -15,7 +15,11 @@ async def local_guard(request:Request,call_next):
     if request.method=='POST':
         origin=request.headers.get('origin')
         if origin and origin not in ['http://127.0.0.1:8765','http://localhost:8765']:return JSONResponse({'detail':'Local-origin requests only'},status_code=403)
-    return await call_next(request)
+    response=await call_next(request)
+    if request.method=='GET' and (request.url.path=='/' or request.url.path.endswith(('.html','.js','.css'))):
+        response.headers['Cache-Control']='no-cache, max-age=0, must-revalidate'
+        response.headers['X-Workbench-UI']='circulation-3d-r8'
+    return response
 @app.get('/api/metadata')
 def meta():return metadata()
 @app.get('/api/exploration/config')
@@ -28,6 +32,14 @@ def saved():return evidence()
 def saved_explorations():
     from .saved_explorations import listing
     return listing()
+@app.get('/api/planning/sources')
+def planning_sources():
+    from .planning import sources
+    return sources()
+@app.get('/api/planning/saved')
+def planning_saved():
+    from .planning import saved_comparisons
+    return saved_comparisons()
 @app.get('/api/reports')
 def report_catalog():
     from .reports import catalog
@@ -59,10 +71,32 @@ def read_result(j):
 def start(body:dict):
     kind=body.get('kind');payload=body.get('payload',{})
     if not isinstance(payload,dict):raise HTTPException(422,'Payload must be an object')
-    payload={k:v for k,v in payload.items() if k in ['parameters','seed','combination','observations','synthetic_id','measurements','selection_id','source']}
+    payload={k:v for k,v in payload.items() if k in ['parameters','seed','combination','observations','synthetic_id','measurements','selection_id','source','source_run','parent_run','addition']}
     try:
-        if kind not in ['ode','synthetic','estimate','explore_select','explore_fit']:raise ValueError('Unsupported action')
-        if kind!='explore_fit':validate_parameters(payload.get('parameters'))
+        if kind not in ['ode','synthetic','estimate','explore_select','explore_fit','planning_fit']:raise ValueError('Unsupported action')
+        if kind not in ['explore_fit','planning_fit']:validate_parameters(payload.get('parameters'))
+        if kind=='planning_fit':
+            from .saved_explorations import read_saved
+            from .planning import source_record
+            recorded=source_record(payload.get('source_run',''))
+            if not recorded['selection']['accepted']:raise ValueError('Accepted recorded selection required')
+            source=payload.get('source',recorded['source'])
+            if source not in ['synthetic','manual']:raise ValueError('Choose synthetic or manual observations')
+            parent=payload.get('parent_run');addition=payload.get('addition')
+            ids=[1,2]
+            if parent:
+                previous=read_saved(parent)
+                if previous.get('planning',{}).get('source_run')!=payload['source_run'] or previous['planning']['measurements']!=[1,2] or previous['source']!=source:
+                    raise ValueError('Use the matching pressure-only before run')
+                if type(addition) is not int or addition not in [12,13]:raise ValueError('Choose LVEF or cardiac output')
+                ids=[addition]
+            observed=payload.get('observations',{})
+            if source=='manual':
+                from math import isfinite
+                if not isinstance(observed,dict) or any(type(observed.get(str(j))) not in [int,float] or not isfinite(observed[str(j)]) for j in ids):raise ValueError('Finite supplied measurements required')
+                if 12 in ids and not 0<=observed['12']<=1:raise ValueError('LVEF must be a fraction in [0,1]')
+                if 13 in ids and observed['13']<=0:raise ValueError('Cardiac output must be positive L/min')
+            payload=dict(source_run=payload['source_run'],parent_run=parent,addition=addition,source=source,observations={str(j):observed[str(j)] for j in ids} if source=='manual' else {})
         if kind=='explore_select':
             from .exploration import seeds,measurement_indices,valid_physical
             seeds(payload.get('seed'));payload['measurements']=measurement_indices(payload.get('measurements'))
@@ -94,7 +128,7 @@ def start(body:dict):
                 if sid not in jobs or jobs[sid]['kind']!='synthetic' or read_result(jobs[sid])['status']!='completed':raise ValueError('A completed local synthetic example is required')
                 ex=json.loads((RUNS/sid/'result.json').read_text());payload['parameters']=ex['context'];payload['observations']=ex['observations']
             obs=validate_observations(payload.get('combination'),payload.get('observations',{}));payload['observations']={str(k):v for k,v in obs.items()}
-    except (ValueError,TypeError,KeyError) as ex:raise HTTPException(422,str(ex))
+    except (ValueError,TypeError,KeyError,OSError) as ex:raise HTTPException(422,str(ex))
     with lock:
         if any(j['process'].is_alive() for j in jobs.values()):raise HTTPException(409,'One calculation is already running; cancel or wait')
         jid=uuid.uuid4().hex;d=RUNS/jid;d.mkdir();(d/'request.json').write_text(json.dumps(dict(kind=kind,payload=payload,queued_utc=datetime.now(timezone.utc).isoformat()),indent=2))
@@ -108,6 +142,17 @@ def job(jid:str):
             return dict(id=jid,kind='explore_fit',status='completed',result=result,error=None,elapsed_seconds=result['elapsed_seconds'],progress={'message':'Saved completed exploration; no calculation'})
         except (OSError,ValueError,KeyError,TypeError):raise HTTPException(404,'Unknown session job or saved exploration')
     return read_result(jobs[jid])
+@app.get('/api/jobs/{jid}/trace')
+def job_trace(jid:str,download:bool=False):
+    import re
+    if not re.fullmatch('[a-f0-9]{32}',jid):raise HTTPException(404,'Unknown trace')
+    path=(RUNS/jid/'trace.json').resolve()
+    if not path.is_relative_to(RUNS.resolve()) or not path.is_file():return dict(available=False,message='No measured timeline was recorded for this historical run.')
+    if path.stat().st_size>1000000:raise HTTPException(422,'Trace exceeds display limit')
+    value=json.loads(path.read_text(encoding='utf-8'))
+    if value.get('schema')!='run-trace-v1':raise HTTPException(422,'Unsupported trace schema')
+    if download:return FileResponse(path,filename='run-trace.json',media_type='application/json')
+    return dict(available=True,**value)
 @app.post('/api/jobs/{jid}/cancel')
 def cancel(jid:str):
     if jid not in jobs:raise HTTPException(404,'Unknown job')
