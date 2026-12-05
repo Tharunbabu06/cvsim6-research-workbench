@@ -71,10 +71,23 @@ def read_result(j):
 def start(body:dict):
     kind=body.get('kind');payload=body.get('payload',{})
     if not isinstance(payload,dict):raise HTTPException(422,'Payload must be an object')
-    payload={k:v for k,v in payload.items() if k in ['parameters','seed','combination','observations','synthetic_id','measurements','selection_id','source','source_run','parent_run','addition']}
+    payload={k:v for k,v in payload.items() if k in ['parameters','seed','combination','observations','synthetic_id','measurements','selection_id','source','source_run','parent_run','addition','acquire','observation']}
     try:
-        if kind not in ['ode','synthetic','estimate','explore_select','explore_fit','planning_fit']:raise ValueError('Unsupported action')
-        if kind not in ['explore_fit','planning_fit']:validate_parameters(payload.get('parameters'))
+        if kind not in ['ode','synthetic','estimate','explore_select','explore_fit','planning_fit','recovery_fit']:raise ValueError('Unsupported action')
+        if kind not in ['explore_fit','planning_fit','recovery_fit']:validate_parameters(payload.get('parameters'))
+        if kind=='recovery_fit':
+            from .saved_explorations import read_saved
+            from math import isfinite
+            source=read_saved(payload.get('source_run',''))
+            if type(payload.get('acquire',False)) is not bool:raise ValueError('Acquisition must be explicit')
+            acquire=payload.get('acquire',False);observation=None
+            if acquire:
+                suggestion=source.get('recovery',{}).get('diagnostics',{}).get('planning',{}).get('selected')
+                if suggestion is None:raise ValueError('No useful saved suggestion; cannot acquire')
+                if source['source']=='manual':
+                    observation=payload.get('observation')
+                    if type(observation) not in [int,float] or not isfinite(observation):raise ValueError('Enter the newly acquired measurement; no fabricated value')
+            payload=dict(source_run=payload['source_run'],acquire=acquire,observation=observation)
         if kind=='planning_fit':
             from .saved_explorations import read_saved
             from .planning import source_record

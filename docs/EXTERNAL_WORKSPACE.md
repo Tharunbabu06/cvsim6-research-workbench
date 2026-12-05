@@ -74,3 +74,12 @@ The prepared workspace must also contain dashboard/planning.py, dashboard/run_tr
 and the specifications those modules read. Public modules bridge to their original
 locations, preserving scientific hashes. Saved geometry-anchor tests require the
 external normalized_mesh.json inspection record; they skip explicitly when absent.
+
+## Recovery diagnostics and matched-start comparison
+
+The current recovery controls additionally require reviewed dashboard/recovery.py
+and recovery_spec.json in the external workspace. The bridge loads them at their
+original location and preserves the legacy baseline. The optional matched-start
+CLI requires research/matched_measurements_v3.py and its external config/protocol.
+No raw study records or generating truth are copied into this public snapshot.
+See [current update](RECOVERY_AND_MATCHED_STARTS.md).

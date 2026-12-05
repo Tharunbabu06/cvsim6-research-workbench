@@ -225,3 +225,19 @@ measurement-planning controls connect to the reviewed external workspace.
 The latest single-case review package remains local: it includes generating
 truth and research evidence outside this public application snapshot.
 See [update scope](docs/UPDATE_20261204.md).
+
+## Recovery diagnostics and matched-start comparisons
+
+The existing estimation workflow now offers explicit bounded simulator checks,
+parameter-ambiguity diagnostics, measurement suggestions and separate fit/recovery/
+cost panels through the prepared external engine. Each action declares its budget.
+Synthetic observation reveal requires an explicit action after a saved suggestion.
+
+A separate versioned CLI bridges to an exact-start measurement comparison. Its
+three-case implementation check showed no planner advantage over the strong fixed
+addition (0 wins, 2 identical-subset ties, 1 loss); random comparison was mixed
+(1 win, 1 tie, 1 loss). These are seen development cases, not independent confirmation.
+The later 30-fresh-case evaluation is prepared but **not launched**.
+
+[Setup, limitations and CLI usage](docs/RECOVERY_AND_MATCHED_STARTS.md).
+The original assets, numerical study implementations and full evidence remain external.
